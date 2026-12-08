@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff9f6"/>
+      <stop offset="1" stop-color="#f3d9d9"/>
+    </linearGradient>
+    <linearGradient id="cake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7bfc0"/>
+      <stop offset="1" stop-color="#c9828b"/>
+    </linearGradient>
+  </defs>
+  <rect x="20" y="20" width="472" height="472" rx="120" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="184" fill="#fffaf7" opacity=".72"/>
+  <!-- candle -->
+  <path d="M247 157c-22-27 9-48 9-70 27 26 27 48 7 70z" fill="#d8aa69"/>
+  <path d="M256 166v67" stroke="#a95f68" stroke-width="17" stroke-linecap="round"/>
+  <path d="M248 188l16 12M248 216l16 12" stroke="#fff7f5" stroke-width="7" stroke-linecap="round"/>
+  <!-- cake icing -->
+  <path d="M130 259c0-24 20-43 45-43h162c25 0 45 19 45 43v21H130z" fill="#fff4ee"/>
+  <path d="M130 268c23-15 35 14 57 0s35 14 57 0 35 14 57 0 35 14 57 0 19 3 24 0v128H130z" fill="url(#cake)"/>
+  <path d="M130 302h250" stroke="#fff0e8" stroke-width="12" opacity=".9"/>
+  <path d="M130 390h250" stroke="#a95f68" stroke-width="8" opacity=".22"/>
+  <circle cx="190" cy="339" r="9" fill="#fff4ee"/>
+  <circle cx="256" cy="339" r="9" fill="#fff4ee"/>
+  <circle cx="322" cy="339" r="9" fill="#fff4ee"/>
+  <!-- small heart -->
+  <path d="M256 447c-18-15-39-30-39-49 0-13 10-23 23-23 8 0 14 4 16 11 3-7 9-11 17-11 13 0 23 10 23 23 0 19-21 34-40 49z" fill="#a95f68"/>
+  <path d="M104 150c13-22 25-22 38 0-13 22-25 22-38 0zM370 150c13-22 25-22 38 0-13 22-25 22-38 0z" fill="#d9a5a8" opacity=".85"/>
+</svg>
