@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff5f4" />
+  <title>A Little Birthday Corner ♡</title>
+  <style>
+    :root {
+      --cream: #fff9f6;
+      --blush: #f8e8e7;
+      --pink: #e8c5c5;
+      --rose: #a95f68;
+      --deep: #713d46;
+      --muted: #987078;
+      --gold: #c9a36f;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--deep);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255,255,255,.95), transparent 28%),
+        radial-gradient(circle at 85% 75%, rgba(201,139,143,.24), transparent 30%),
+        linear-gradient(135deg, #fff9f6, #f8e8e7 55%, #fff5ef);
+      overflow-x: hidden;
+    }
+
+    button { font: inherit; }
+    .petal {
+      position: fixed;
+      top: -12vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .65;
+      animation: drift linear infinite;
+      color: #c88c91;
+      text-shadow: 0 2px 8px rgba(145,72,82,.12);
+    }
+    @keyframes drift {
+      to { transform: translate3d(40px, 115vh, 0) rotate(360deg); }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 32px, 760px);
+      min-height: 100vh;
+      margin: 0 auto;
+      display: grid;
+      place-items: center;
+      padding: 48px 0;
+    }
+    .card {
+      width: 100%;
+      padding: clamp(28px, 7vw, 66px) clamp(22px, 7vw, 64px);
+      text-align: center;
+      border: 1px solid rgba(169,95,104,.24);
+      border-radius: 28px;
+      background: rgba(255,255,255,.66);
+      box-shadow: 0 22px 70px rgba(128,65,75,.12);
+      backdrop-filter: blur(8px);
+      animation: arrive 1s ease both;
+    }
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--rose);
+      font: 600  .72rem/1.5 Arial, sans-serif;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      color: var(--deep);
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -.045em;
+    }
+    .subtitle {
+      max-width: 430px;
+      margin: 22px auto 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      line-height: 1.8;
+    }
+    .floral {
+      margin: 25px 0 22px;
+      color: var(--rose);
+      font-size: 2rem;
+      letter-spacing: .3em;
+      animation: sway 4s ease-in-out infinite;
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 30px;
+      padding: 14px 25px;
+      border: 1px solid #c88c91;
+      border-radius: 999px;
+      color: #805b69;
+      background: #fff7f5;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+      box-shadow: 0 7px 18px rgba(169,95,104,.13);
+    }
+    .button:hover {
+      transform: translateY(-3px);
+      background: #f9e7e5;
+      box-shadow: 0 10px 24px rgba(169,95,104,.2);
+    }
+    .button:focus-visible { outline: 3px solid #c88c91; outline-offset: 4px; }
+
+    .hidden { display: none !important; }
+    .surprise { animation: arrive .7s ease both; }
+    .cake-wrap { margin: 30px auto 10px; width: 180px; height: 160px; position: relative; }
+    .cake {
+      position: absolute; left: 20px; bottom: 8px; width: 140px; height: 78px;
+      border-radius: 12px 12px 18px 18px;
+      background: linear-gradient(#dcaeb0 0 24%, #fff0e8 24% 100%);
+      box-shadow: inset 0 -8px rgba(145,72,82,.13), 0 10px 20px rgba(128,91,105,.12);
+    }
+    .cake:before {
+      content: ""; position: absolute; left: 0; top: 18px; width: 100%; height: 12px;
+      background: #fff9f6; border-radius: 50%;
+    }
+    .icing {
+      position: absolute; left: 20px; bottom: 75px; width: 140px; height: 20px;
+      background: #dcaeb0; border-radius: 50% 50% 8px 8px;
+    }
+    .icing:after {
+      content: ""; position: absolute; right: 25px; top: 7px; width: 10px; height: 20px;
+      border-radius: 0 0 8px 8px; background: #dcaeb0;
+    }
+    .candle {
+      position: absolute; left: 86px; bottom: 94px; width: 8px; height: 35px;
+      border-radius: 4px; background: repeating-linear-gradient(135deg, #fff 0 5px, #b86f78 5px 9px);
+    }
+    .flame {
+      position: absolute; left: 84px; bottom: 128px; width: 12px; height: 18px;
+      border-radius: 50% 50% 50% 50%; background: #d8aa69;
+      box-shadow: 0 0 18px rgba(216,170,105,.65);
+      transform-origin: bottom center; animation: flicker .7s ease-in-out infinite alternate;
+    }
+    @keyframes flicker { to { transform: rotate(8deg) scale(.88); } }
+    .cake-wrap.blown .flame { display: none; }
+    .wish-hint { color: var(--muted); font: .82rem Arial, sans-serif; }
+
+    .letter {
+      margin: 28px auto 0;
+      max-width: 480px;
+      padding: 25px;
+      border: 1px solid rgba(169,95,104,.24);
+      border-radius: 18px;
+      background: rgba(255,250,245,.8);
+      color: #79515a;
+      line-height: 1.9;
+      text-align: left;
+    }
+    .letter p { margin: 0 0 14px; }
+    .letter p:last-child { margin-bottom: 0; }
+    .signature { text-align: right; color: var(--rose); font-style: italic; }
+    .footer { margin-top: 28px; color: #a77b80; font: .72rem Arial, sans-serif; letter-spacing: .08em; }
+
+    .confetti {
+      position: fixed; top: -12px; z-index: 5; pointer-events: none;
+      width: 8px; height: 12px; opacity: .9;
+      animation: confetti-fall 2.8s ease-in forwards;
+    }
+    @keyframes confetti-fall {
+      to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+    .back-button {
+      display: block;
+      margin: 0 auto 25px 0;
+      padding: 8px 14px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: .9rem;
+      transition: color .2s ease, transform .2s ease;
+    }
+
+    .back-button:hover {
+      color: var(--rose);
+      transform: translateX(-4px);
+    }
+
+    .letter {
+      text-align: justify;
+      text-justify: inter-word;
+      line-height: 1.9;
+    }
+
+    .letter .signature {
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card" id="welcome">
+      <p class="eyebrow">A little something for you</p>
+      <div class="floral" aria-hidden="true">✿ ❀ ✿</div>
+      <h1>To someone<br>who deserves<br>a beautiful day...</h1>
+      <p class="subtitle">A tiny corner of the internet, made to bring a little extra happiness to your day.</p>
+      <button class="button" id="openBtn">Open your little surprise <span aria-hidden="true">♡</span></button>
+      <p class="footer">MADE WITH A LITTLE EXTRA CARE</p>
+    </section>
+
+    <section class="card surprise hidden" id="celebration">
+      <button class="back-button" id="backBtn">
+        ← Go back
+      </button>
+      <p class="eyebrow">Today is all about you</p>
+      <h1>Happy Birthday, AJ! ♡</h1>
+      <p class="subtitle">I hope your day is filled with soft moments, genuine smiles, and all the little things that make you happy.</p>
+      <div class="cake-wrap" id="cake" aria-label="A little birthday cake">
+        <div class="flame"></div><div class="candle"></div><div class="icing"></div><div class="cake"></div>
+      </div>
+      <p class="wish-hint">Make a wish, then tap the button ✨</p>
+      <button class="button" id="wishBtn">I made a wish! ✨</button>
+      <div id="letterArea" class="hidden">
+        <div class="letter">
+          <p>I know how much your birthday means to you.</p>
+
+          <p>And I think I understand a little more why. It's not just about celebrating another year or getting older. It's about celebrating another year of being here, of making it through everything life has brought your way, and of reaching a day that marks another chapter of your story.</p>
+
+          <p>There are probably so many things about this past year that not everyone got to see or understand. The struggles, the quiet battles, the little victories, and all the moments that made you who you are today.</p>
+
+          <p>And I think that's what makes your birthday so special. It's a day worth celebrating because you made it here, through another year of your own story.</p>
+
+          <p>May this new chapter bring you more reasons to smile, more dreams to chase, and more moments worth remembering.</p>
+
+          <p>I hope you always find beauty in the little things, strength in the difficult days, and people who remind you how wonderful you are.</p>
+
+          <p>Most of all, I wish you genuine happiness. The kind that stays, the kind that comes naturally, and the kind you never have to pretend to feel.</p>
+
+          <p>I hope life brings you people who are certain about having you around, who appreciate you without making you question your worth, and who give you the same kindness and sincerity that you deserve.</p>
+
+          <p>I hope you never feel like you have to settle for less than what makes your heart happy. May you experience the kind of love, friendship, and happiness that feels safe, peaceful, and effortless.</p>
+
+          <p>And whenever life gets a little difficult, I hope you never forget that you deserve good things, not just on your birthday, but on ordinary days too.</p>
+
+          <p>Enjoy your day. You deserve every bit of happiness coming your way. ♡</p>
+
+          <p class="signature">
+            Have the loveliest birthday ✿
+          </p>
+        </div>
+        <p class="footer">AND THAT'S YOUR LITTLE SURPRISE ♡</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Soft falling flower petals
+    const petalSymbols = ["✿", "❀", "✧", "♡"];
+    for (let i = 0; i < 18; i++) {
+      const petal = document.createElement("span");
+      petal.className = "petal";
+      petal.textContent = petalSymbols[Math.floor(Math.random() * petalSymbols.length)];
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.animationDuration = (12 + Math.random() * 15) + "s";
+      petal.style.animationDelay = (-Math.random() * 24) + "s";
+      petal.style.fontSize = (12 + Math.random() * 14) + "px";
+      document.body.appendChild(petal);
+    }
+
+    const welcome = document.getElementById("welcome");
+    const celebration = document.getElementById("celebration");
+    const cake = document.getElementById("cake");
+    const letterArea = document.getElementById("letterArea");
+
+    document.getElementById("openBtn").addEventListener("click", () => {
+      welcome.classList.add("hidden");
+      celebration.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("wishBtn").addEventListener("click", (event) => {
+      cake.classList.add("blown");
+      letterArea.classList.remove("hidden");
+      event.currentTarget.textContent = "Wish sent into the universe ♡";
+      event.currentTarget.disabled = true;
+      launchConfetti();
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      celebration.classList.add("hidden");
+      welcome.classList.remove("hidden");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function launchConfetti() {
+      const colors = ["#c9828b", "#dfbd8d", "#c4cbb8", "#d5bfc0", "#f1ddd5"];
+      for (let i = 0; i < 90; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = (Math.random() * 1.2) + "s";
+        piece.style.transform = `rotate(${Math.random() * 180}deg)`;
+        document.body.appendChild(piece);
+        piece.addEventListener("animationend", () => piece.remove());
+      }
+    }
+
+    console.log('From: Louise');
+    console.log('To: AJ');
+    console.log('Message: Happy Birthday, AJ! I hope your day is filled with soft moments, genuine smiles, and all the little things that make you happy. ♡');
+  </script>
+</body>
+</html>
